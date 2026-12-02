@@ -64,6 +64,8 @@ jobs:
         run: |
           node common/scripts/install-run-rush.js install -t ${{ inputs.app_name }}
       - name: Build Rush Project
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         run: |
           COMMIT_SHA=${{ steps.commit_sha.outputs.COMMIT_SHA }} node common/scripts/install-run-rush.js build -t ${{ inputs.app_name }}
       - name: Deploy Rush Project
