@@ -82,7 +82,10 @@ jobs:
         run: |
           node common/scripts/install-run-rush.js install -t ${{ inputs.app_name }}
       - name: Build Rush Project
+        env:
+          NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID: ${{ vars.NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID }}
         run: |
+          : "${NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID:?Set NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID in repository Actions variables}"
           COMMIT_SHA=${{ steps.commit_sha.outputs.COMMIT_SHA }} node common/scripts/install-run-rush.js build -t ${{ inputs.app_name }}
       - name: Deploy Rush Project
         run: |
