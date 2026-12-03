@@ -66,7 +66,12 @@ jobs:
       - name: Build Rush Project
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID: ${{ secrets.DCELLAR_MAINNET_WALLET_CONNECT_PROJECT_ID }}
         run: |
+          if [[ ! "$NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID" =~ [^[:space:]] ]]; then
+            echo '::error::Set the DCELLAR_MAINNET_WALLET_CONNECT_PROJECT_ID Actions secret before building dcellar-web-ui.'
+            exit 1
+          fi
           COMMIT_SHA=${{ steps.commit_sha.outputs.COMMIT_SHA }} node common/scripts/install-run-rush.js build -t ${{ inputs.app_name }}
       - name: Deploy Rush Project
         run: |
